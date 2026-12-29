@@ -30,11 +30,6 @@ async function getFavoriteUsers() {
                 );
                 userDataCopy.level = calculatedLevel;
 
-                // handles default user avatars
-                if (userData.avatar_url.includes("embed")) {
-                    userDataCopy.avatar_url = `${userData.avatar_url}.png`;
-                }
-
                 if (userDataCopy.subscription_renewal) {
                     userDataCopy.subscription_renewal =
                         userDataCopy.subscription_renewal.toString();
@@ -55,13 +50,12 @@ export default async function FavoritesPage() {
     const users = await getFavoriteUsers();
 
     return (
-        <div className="p-4">
-            <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl text-white">Favorite Users</h1>
-                <Link
-                    href="/"
-                    className="text-tatsuGreen hover:text-opacity-80"
-                >
+        <div>
+            <div className="flex flex-wrap justify-between items-center gap-2 mb-6">
+                <h1 className="text-xl font-bold sm:text-2xl">
+                    Favorite Users
+                </h1>
+                <Link href="/" className="text-tatsu-level hover:underline">
                     Back to Search
                 </Link>
             </div>
