@@ -27,72 +27,99 @@ function UserStats({
     // Calculate XP progress
     const currentLevelXP = calculateXPForLevel(level);
     const nextLevelXP = calculateXPForLevel(level + 1);
-    const xpProgress =
-        ((experience - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100;
+    const xpProgress = Math.min(
+        100,
+        Math.max(
+            0,
+            ((experience - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100
+        )
+    );
     const xpToNext = nextLevelXP - experience;
 
     return (
-        <>
-            <div className="justify-self-start col-span-2">
-                <p className="text-lg">Wallet:</p>
-                <p className="text-tatsuGray-light">¥ {credits} credits</p>
-            </div>
-            <div className="place-self-end">
-                <p className="text-tatsu-tokens flex">
-                    <CoinsIcon className="pr-2 w-6 h-6" />
-                    {tokens} tokens
-                </p>
-            </div>
-            <div className="justify-self-start col-span-2">
-                <p className="text-lg">Profile:</p>
-                <div className="relative pt-1">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <span className="text-tatsu-exp">
-                                Level {level}
+        <div className="space-y-5">
+            {/* Stats grid */}
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                <div>
+                    <p className="text-tatsuGray-light text-xs uppercase tracking-wider mb-1">
+                        Wallet
+                    </p>
+                    <p className="text-white font-medium">
+                        ¥ {credits.toLocaleString("en-US")}{" "}
+                        <span className="text-tatsuGray-light text-sm font-normal">
+                            credits
+                        </span>
+                    </p>
+                </div>
+                <div>
+                    <p className="text-tatsuGray-light text-xs uppercase tracking-wider mb-1">
+                        Tokens
+                    </p>
+                    <p className="text-tatsu-tokens font-medium flex items-center gap-1.5">
+                        <CoinsIcon className="w-4 h-4" />
+                        {tokens.toLocaleString("en-US")}
+                    </p>
+                </div>
+                <div>
+                    <p className="text-tatsuGray-light text-xs uppercase tracking-wider mb-1">
+                        Reputation
+                    </p>
+                    <p className="text-tatsu-rep font-medium flex items-center gap-1.5">
+                        <StarIcon className="w-4 h-4" />
+                        {reputation.toLocaleString("en-US")}
+                    </p>
+                </div>
+                <div>
+                    <p className="text-tatsuGray-light text-xs uppercase tracking-wider mb-1">
+                        Subscription
+                    </p>
+                    {subscription_type > 0 ? (
+                        <p className="font-medium">
+                            <span className={subscriptionColor}>
+                                Tier {subscription_type}
                             </span>
-                        </div>
-                    </div>
-                    <div className="group relative">
-                        <div className="overflow-hidden h-2 mt-1 text-xs flex rounded bg-tatsuGray">
-                            <div
-                                style={{ width: `${xpProgress}%` }}
-                                className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-tatsu-exp transition-all duration-500"
-                            />
-                        </div>
-                        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute -top-7 left-1/2 -translate-x-1/2 bg-tatsuGray-dark px-2 py-1 rounded text-sm whitespace-nowrap">
-                            {xpToNext.toLocaleString("en-US")} XP to next level
-                        </div>
-                    </div>
-                    <div className="text-sm text-tatsuGray-light mt-1">
-                        {experience.toLocaleString("en-US")} /{" "}
-                        {nextLevelXP.toLocaleString("en-US")} XP
-                    </div>
+                            <span className="text-tatsuGray-light text-sm font-normal">
+                                {" "}
+                                ·{" "}
+                                {subscription_renewal
+                                    ? new Date(
+                                          subscription_renewal
+                                      ).toLocaleDateString("en-US", {
+                                          month: "short",
+                                          day: "numeric",
+                                          year: "numeric",
+                                      })
+                                    : "Unknown"}
+                            </span>
+                        </p>
+                    ) : (
+                        <p className="text-tatsuGray-light">None</p>
+                    )}
                 </div>
             </div>
-            <div className="place-self-end">
-                <p className="text-tatsu-rep flex">
-                    <StarIcon />
-                    {reputation} rep
-                </p>
-            </div>
-            <div className="justify-self-start col-span-3">
-                <p className="text-lg">Subscription:</p>
-                {subscription_type > 0 ? (
-                    <p>
-                        <span className={subscriptionColor}>
-                            Tier {subscription_type}
-                        </span>
-                        , ends{" "}
-                        {subscription_renewal
-                            ? new Date(subscription_renewal).toDateString()
-                            : "unknown"}
+
+            {/* Level progress */}
+            <div>
+                <div className="flex justify-between items-baseline mb-2">
+                    <p className="text-tatsuGray-light text-xs uppercase tracking-wider">
+                        Level {level}
                     </p>
-                ) : (
-                    <p>Not a supporter currently</p>
-                )}
+                    <p className="text-tatsuGray-light text-xs">
+                        {xpToNext.toLocaleString("en-US")} XP to next
+                    </p>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div
+                        style={{ width: `${xpProgress}%` }}
+                        className="h-full bg-tatsuGreen rounded-full transition-all duration-500"
+                    />
+                </div>
+                <div className="text-tatsuGray-light text-xs mt-1.5 flex justify-between">
+                    <span>{experience.toLocaleString("en-US")} XP</span>
+                    <span>{nextLevelXP.toLocaleString("en-US")} XP</span>
+                </div>
             </div>
-        </>
+        </div>
     );
 }
 

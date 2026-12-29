@@ -38,35 +38,42 @@ function UserSearch() {
     }, [error]);
 
     return (
-        <div className="flex justify-center pt-6">
-            <form>
-                <label htmlFor="search" className="text-2xl text-white">
-                    User ID:
-                </label>
-                <div>
-                    <input
-                        type="number"
-                        placeholder="User ID"
-                        id="search"
-                        className={`mr-2 rounded-md bg-tatsuGray text-white ${
-                            error.status ? "border-tatsuError" : ""
-                        }`}
-                        ref={inputField}
-                    />
-                    <button
-                        type="submit"
-                        onClick={(e) => handleClick(e)}
-                        className="btn border-tatsuGreen bg-tatsuGreen bg-opacity-50"
-                    >
-                        search
-                    </button>
-                </div>
-                {error.status ? (
-                    <p className="text-tatsuError pt-2">{error.message}</p>
-                ) : (
-                    ""
-                )}
-            </form>
+        <div className="pt-16 md:pt-24">
+            <div className="max-w-md mx-auto">
+                <h1 className="text-2xl md:text-3xl font-semibold text-white text-center mb-2">
+                    Look up a Tatsu user
+                </h1>
+                <p className="text-tatsuGray-light text-sm text-center mb-8">
+                    Enter a Discord User ID to view their stats
+                </p>
+                <form>
+                    <div className="flex gap-2">
+                        <input
+                            type="number"
+                            placeholder="User ID"
+                            id="search"
+                            className={`flex-1 bg-white/5 border rounded-lg px-4 py-2.5 text-white placeholder:text-tatsuGray-light focus:outline-none focus:border-tatsuGreen transition-colors ${
+                                error.status
+                                    ? "border-tatsuError"
+                                    : "border-white/10"
+                            }`}
+                            ref={inputField}
+                        />
+                        <button
+                            type="submit"
+                            onClick={(e) => handleClick(e)}
+                            className="bg-tatsuGreen hover:bg-tatsuGreen-dark text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
+                        >
+                            Search
+                        </button>
+                    </div>
+                    {error.status && (
+                        <p className="text-tatsuError text-sm mt-2">
+                            {error.message}
+                        </p>
+                    )}
+                </form>
+            </div>
         </div>
     );
 }

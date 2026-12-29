@@ -18,9 +18,7 @@ export default function RootLayout({
         <html lang="en">
             <body>
                 <Header />
-                <main className="mx-auto max-w-sm md:max-w-2xl lg:max-w-(--breakpoint-md)">
-                    {children}
-                </main>
+                <main className="mx-auto max-w-2xl px-4 pb-16">{children}</main>
             </body>
         </html>
     );

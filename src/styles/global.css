@@ -3,15 +3,18 @@
 @theme {
   /* Custom Colors */
   --color-tatsuGreen: #2ca169;
-  
-  --color-tatsuBlack: #282a2e;
-  
+  --color-tatsuGreen-light: #4ade80;
+  --color-tatsuGreen-dark: #1a7a4a;
+
+  --color-tatsuBlack: #0a0e14;
+  --color-tatsuBlack-light: #131820;
+
   --color-tatsuGray-light: #9ca3af;
   --color-tatsuGray: #434a59;
-  --color-tatsuGray-dark: #23272a;
-  
+  --color-tatsuGray-dark: #1a1f2e;
+
   --color-tatsuError: #dc4e4e;
-  
+
   --color-tatsu-tokens: rgb(227 191 34);
   --color-tatsu-exp: rgb(23 161 103);
   --color-tatsu-level: rgb(52 211 153);
@@ -20,33 +23,19 @@
   --color-tatsu-tier2: rgb(250 183 255);
   --color-tatsu-tier1: rgb(171 188 245);
   --color-tatsu-supporter: rgb(246 104 84);
-  
+
   /* Font Family */
   --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-@layer utilities {
-  body {
-    background-color: #282a2e;
-    background-image: url('../../public/landing-page-background-pattern.png');
-    -webkit-background-size: 1100px;
-    background-size: 1100px;
-    color: #f8fafc;
-  }
-
-  .btn {
-    border-radius: 0.375rem;
-    border-width: 2px;
-    padding: 0.5rem 1rem;
-    color: rgb(248, 250, 252);
-    transition-property: all;
-    transition-duration: 300ms;
-    outline: none;
-  }
-}
-
 @layer base {
-    html {
-        @apply antialiased;
-    }
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    background-color: #0a0e14;
+    color: #f8fafc;
+    min-height: 100vh;
+  }
 }

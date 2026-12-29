@@ -55,21 +55,31 @@ export default async function FavoritesPage() {
     const users = await getFavoriteUsers();
 
     return (
-        <div className="p-4">
+        <div className="pt-8">
             <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl text-white">Favorite Users</h1>
+                <div>
+                    <h1 className="text-xl font-semibold text-white">
+                        Favorites
+                    </h1>
+                    <p className="text-tatsuGray-light text-sm mt-0.5">
+                        {users.length} saved {users.length === 1 ? "user" : "users"}
+                    </p>
+                </div>
                 <Link
                     href="/"
-                    className="text-tatsuGreen hover:text-opacity-80"
+                    className="text-tatsuGreen hover:text-tatsuGreen-light text-sm transition-colors"
                 >
                     Back to Search
                 </Link>
             </div>
             <div className="flex flex-col gap-4">
                 {users.length === 0 ? (
-                    <p className="text-white text-center">
-                        No favorite users yet.
-                    </p>
+                    <div className="border border-white/10 rounded-xl p-12 text-center">
+                        <p className="text-tatsuGray-light">
+                            No favorites yet. Star a user profile to save them
+                            here.
+                        </p>
+                    </div>
                 ) : (
                     users.map((user) => (
                         <UserCard key={user.id} userProfile={user} />

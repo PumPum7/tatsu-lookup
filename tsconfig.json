@@ -17,13 +17,15 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "baseUrl": ".",
     "paths": {
-      "@*": [
+      "@/*": [
         "./src/*"
       ],
       "@hooks/*": [
         "./src/hooks/*"
+      ],
+      "@components/*": [
+        "./src/components/*"
       ]
     },
     "incremental": true,
