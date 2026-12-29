@@ -35,4 +35,4 @@ A website to interact with the Tatsu API to find out information about a user.
 ## Planned Features
 
 - [ ] Show the stats in the embed
-- [ ] Replace the current way of showing EXP with a progress bar
+- [x] Show XP progress toward the next level

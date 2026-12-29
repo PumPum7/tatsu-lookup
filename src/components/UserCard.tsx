@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { UserProfile } from "tatsu";
 
-import GratipayIcon from "@components/icons/GratipayIcon";
 import FavoriteIcon from "@components/icons/FavoriteIcon";
 import ShareIcon from "@components/icons/ShareIcon";
 import UserStats from "@components/UserStats";
@@ -13,9 +12,14 @@ import { useState } from "react";
 function UserCard({ userProfile }: { userProfile: UserProfile }) {
     const { isFavorite, addFavorite, removeFavorite } = useFavorites();
     const [showShareTooltip, setShowShareTooltip] = useState(false);
+    const favorite = isFavorite(userProfile.id);
+    const avatar = userProfile.avatar_url.replace(
+        /(\/embed\/avatars\/\d+)$/,
+        "$1.png"
+    );
 
     const handleFavoriteClick = () => {
-        if (isFavorite(userProfile.id)) {
+        if (favorite) {
             removeFavorite(userProfile.id);
         } else {
             addFavorite(userProfile.id);
@@ -51,59 +55,61 @@ function UserCard({ userProfile }: { userProfile: UserProfile }) {
     };
 
     return (
-        <div className="rounded-2xl bg-tatsuGray-dark p-4 md:p-6 md:w-3/4 w-11/12 mt-6 mx-auto text-white flex flex-col gap-4">
-            <div className="flex items-center gap-4">
+        <article className="rounded-3xl border border-white/10 bg-tatsuGray-dark p-3 shadow-xl shadow-black/10 sm:p-5 lg:p-7">
+            <div className="mb-4 flex items-center gap-2.5 sm:mb-6 sm:gap-5">
                 <Image
-                    src={userProfile.avatar_url}
-                    alt="profile picture"
-                    width={80}
-                    height={80}
-                    className="rounded-full w-16 h-16 md:w-20 md:h-20"
+                    src={avatar}
+                    alt=""
+                    width={88}
+                    height={88}
+                    className="size-14 shrink-0 rounded-full object-cover sm:size-20 lg:size-22"
                 />
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <h2 className="text-xl font-bold tracking-tight wrap-anywhere sm:text-3xl">
+                            {userProfile.username}
+                        </h2>
+                        {userProfile.subscription_type > 0 && (
+                            <span className="rounded-full bg-tatsu-supporter/10 px-2 py-1 text-[11px] leading-none font-semibold text-orange-300 sm:text-xs">
+                                Supporter
+                                {"+".repeat(userProfile.subscription_type - 1)}
+                            </span>
+                        )}
+                    </div>
                     {userProfile.title && (
-                        <p className="text-xs uppercase tracking-wider text-tatsuGray-light truncate">
+                        <p className="mt-0.5 text-sm wrap-anywhere text-slate-300 sm:text-base">
                             {userProfile.title}
                         </p>
                     )}
-                    <p className="text-xl md:text-2xl font-bold truncate">
-                        {userProfile.username}
-                    </p>
-                    <p className="text-sm text-tatsuGray-light truncate">
+                    <p className="mt-1 font-mono text-xs wrap-anywhere text-tatsuGray-light sm:text-sm">
                         {userProfile.id}
                     </p>
-                    {userProfile.subscription_type > 0 && (
-                        <p className="text-tatsu-supporter flex items-center gap-1 font-semibold text-sm">
-                            <GratipayIcon className="w-4 h-4" /> Supporter
-                            {"+".repeat(userProfile.subscription_type - 1)}
-                        </p>
-                    )}
                 </div>
-                <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+                <div className="flex shrink-0 flex-col gap-1 sm:flex-row sm:gap-2">
                     <button
                         onClick={handleFavoriteClick}
-                        className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                        className="grid size-11 cursor-pointer place-items-center rounded-xl bg-white/5 text-amber-300 hover:bg-white/10"
                         aria-label={
-                            isFavorite(userProfile.id)
+                            favorite
                                 ? "Remove from favorites"
                                 : "Add to favorites"
                         }
                     >
-                        <FavoriteIcon
-                            filled={isFavorite(userProfile.id)}
-                            className="text-yellow-400 hover:scale-110 transition-transform"
-                        />
+                        <FavoriteIcon filled={favorite} />
                     </button>
                     <div className="relative">
                         <button
                             onClick={handleShare}
-                            className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                            className="grid size-11 cursor-pointer place-items-center rounded-xl bg-white/5 text-tatsu-level hover:bg-white/10"
                             aria-label="Share profile"
                         >
-                            <ShareIcon className="text-tatsuGreen hover:scale-110 transition-transform" />
+                            <ShareIcon />
                         </button>
                         {showShareTooltip && (
-                            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-tatsuGray px-2 py-1 rounded text-sm">
+                            <div
+                                role="status"
+                                className="absolute top-full right-0 z-10 mt-1 rounded-lg bg-tatsuGray px-3 py-2 text-sm whitespace-nowrap"
+                            >
                                 Copied to clipboard!
                             </div>
                         )}
@@ -111,7 +117,7 @@ function UserCard({ userProfile }: { userProfile: UserProfile }) {
                 </div>
             </div>
             <UserStats userProfile={userProfile} />
-        </div>
+        </article>
     );
 }
 

@@ -70,11 +70,6 @@ async function getUserProfile(userId: string): Promise<UserProfile> {
         );
         userDataCopy.level = calculatedLevel;
 
-        // handles default user avatars
-        if (userData.avatar_url.includes("embed")) {
-            userDataCopy.avatar_url = `${userData.avatar_url}.png`;
-        }
-
         if (userDataCopy.subscription_renewal) {
             userDataCopy.subscription_renewal =
                 userDataCopy.subscription_renewal.toString();

@@ -9,30 +9,35 @@ const GITHUB_URL = "https://github.com/PumPum7/tatsu-lookup";
 
 function Header() {
     return (
-        <header className="flex justify-between items-center bg-tatsuGreen text-white px-4">
-            <div className="flex items-center">
-                <SearchIcon className="md:w-14 md:h-14 w-8 h-8" />
-                <h1 className="px-3 text-4xl font-bold leading-tight tracking-tight text-center md:mt-4 md:text-6xl md:pb-4 pb-2">
-                    Tatsu Lookup
-                </h1>
-            </div>
-            <div className="flex items-center gap-4">
+        <header className="border-b border-white/10 bg-tatsuGray-dark">
+            <nav className="mx-auto flex max-w-7xl items-center justify-between px-3 py-2 sm:px-6 sm:py-3 lg:px-10">
                 <Link
-                    href="/favorites"
-                    className="hover:text-opacity-80"
-                    title="Favorites"
+                    href="/"
+                    className="flex items-center gap-2 text-lg font-bold tracking-tight sm:text-2xl"
                 >
-                    <FavoriteIcon filled className="w-8 h-8 md:w-10 md:h-10" />
+                    <SearchIcon className="size-8 rounded-xl bg-tatsu-level p-1.5 text-tatsuGray-dark sm:size-10 sm:p-2" />
+                    Tatsu Lookup
                 </Link>
-                <a
-                    href={GITHUB_URL}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    title="Github"
-                >
-                    <GithubIcon className="w-8 h-8 md:w-10 md:h-10" />
-                </a>
-            </div>
+                <div className="flex items-center gap-1 sm:gap-4">
+                    <Link
+                        href="/favorites"
+                        className="flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm font-semibold hover:text-tatsu-level"
+                        aria-label="Favorites"
+                    >
+                        <FavoriteIcon className="sm:scale-85" />
+                        <span className="hidden sm:inline">Favorites</span>
+                    </Link>
+                    <a
+                        href={GITHUB_URL}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        aria-label="GitHub"
+                        className="grid size-11 place-items-center hover:text-tatsu-level"
+                    >
+                        <GithubIcon />
+                    </a>
+                </div>
+            </nav>
         </header>
     );
 }

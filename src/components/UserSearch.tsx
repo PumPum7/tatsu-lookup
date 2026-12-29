@@ -1,84 +1,58 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import SearchIcon from "@components/icons/SearchIcon";
 
-const MINIMUM_ID = 1e13;
-
 function UserSearch() {
     const router = useRouter();
-    const inputField = useRef<HTMLInputElement>(null);
-    const [error, setError] = useState<{ status: boolean; message: string }>({
-        status: false,
-        message: "",
-    });
-
-    const handleClick = (e: React.FormEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        if (inputField.current !== null) {
-            const currentValue = BigInt(inputField.current.value || "0");
-            if (currentValue > MINIMUM_ID) {
-                router.push(`/${currentValue}`);
-            } else {
-                setError({
-                    status: true,
-                    message: "Please make sure that the ID is valid.",
-                });
-            }
-        }
-    };
-
-    useEffect(() => {
-        if (error.status) {
-            setTimeout(() => {
-                setError({ status: false, message: "" });
-            }, 5000);
-        }
-    }, [error]);
+    const [invalid, setInvalid] = useState(false);
+    const input = useRef<HTMLInputElement>(null);
 
     return (
-        <div className="flex justify-center pt-6">
-            <form className="w-full max-w-md px-4">
-                <label
-                    htmlFor="search"
-                    className="block text-sm font-semibold uppercase tracking-wider text-tatsuGray-light mb-2"
+        <form
+            role="search"
+            className="mx-auto mb-5 max-w-2xl sm:mb-8"
+            onSubmit={(event) => {
+                event.preventDefault();
+                const value = input.current?.value.trim() ?? "";
+                const id = /^\d+$/.test(value) ? BigInt(value) : 0n;
+                if (id <= 10_000_000_000_000n) {
+                    setInvalid(true);
+                    input.current?.focus();
+                    return;
+                }
+                router.push(`/${id}`);
+            }}
+        >
+            <div
+                className={`flex items-center gap-2 rounded-2xl border bg-tatsuGray-dark p-1.5 pl-3 sm:gap-3 sm:pl-5 ${invalid ? "border-red-400" : "border-white/15 focus-within:border-tatsu-level"}`}
+            >
+                <SearchIcon className="size-5 shrink-0 text-tatsuGray-light max-[350px]:hidden" />
+                <input
+                    ref={input}
+                    inputMode="numeric"
+                    placeholder="Discord user ID"
+                    aria-label="Discord user ID"
+                    aria-invalid={invalid}
+                    aria-describedby={invalid ? "search-error" : undefined}
+                    onChange={() => setInvalid(false)}
+                    className="h-11 min-w-0 flex-1 text-base outline-none placeholder:text-tatsuGray-light"
+                />
+                <button className="h-11 cursor-pointer rounded-xl bg-tatsu-level px-4 font-bold text-emerald-950 transition-colors hover:bg-emerald-300 sm:px-7">
+                    Search
+                </button>
+            </div>
+            {invalid && (
+                <p
+                    id="search-error"
+                    role="alert"
+                    className="mt-2 px-2 text-sm text-red-300"
                 >
-                    User ID
-                </label>
-                <div
-                    className={`flex items-center gap-2 rounded-full bg-white/5 border-2 px-4 py-1.5 transition-colors focus-within:border-tatsuGreen ${
-                        error.status
-                            ? "border-tatsuError"
-                            : "border-transparent"
-                    }`}
-                >
-                    <SearchIcon className="w-5 h-5 text-tatsuGray-light shrink-0" />
-                    <input
-                        type="number"
-                        placeholder="284015928401928402"
-                        id="search"
-                        className="w-full bg-transparent text-white placeholder:text-tatsuGray-light/60 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                        ref={inputField}
-                    />
-                    <button
-                        type="submit"
-                        onClick={(e) => handleClick(e)}
-                        className="shrink-0 rounded-full bg-tatsuGreen px-5 py-1.5 font-semibold text-white hover:opacity-80 transition-opacity outline-none"
-                    >
-                        search
-                    </button>
-                </div>
-                {error.status ? (
-                    <p className="text-tatsuError pt-2 text-sm">
-                        {error.message}
-                    </p>
-                ) : (
-                    ""
-                )}
-            </form>
-        </div>
+                    Enter a valid numeric Discord user ID.
+                </p>
+            )}
+        </form>
     );
 }
 
