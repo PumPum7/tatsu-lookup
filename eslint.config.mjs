@@ -49,7 +49,6 @@ export default [
             "@typescript-eslint/ban-ts-comment": "off",
 
             // React specific rules
-            "react/jsx-filename-extension": ["error", { extensions: [".ts", ".tsx"] }],
             "react/jsx-props-no-spreading": "off",
             "react/react-in-jsx-scope": "off",
             "react/prop-types": "off",
