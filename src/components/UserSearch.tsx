@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
+import SearchIcon from "@components/icons/SearchIcon";
 
 const MINIMUM_ID = 1e13;
 
@@ -39,30 +40,40 @@ function UserSearch() {
 
     return (
         <div className="flex justify-center pt-6">
-            <form>
-                <label htmlFor="search" className="text-2xl text-white">
-                    User ID:
+            <form className="w-full max-w-md px-4">
+                <label
+                    htmlFor="search"
+                    className="block text-sm font-semibold uppercase tracking-wider text-tatsuGray-light mb-2"
+                >
+                    User ID
                 </label>
-                <div>
+                <div
+                    className={`flex items-center gap-2 rounded-full bg-white/5 border-2 px-4 py-1.5 transition-colors focus-within:border-tatsuGreen ${
+                        error.status
+                            ? "border-tatsuError"
+                            : "border-transparent"
+                    }`}
+                >
+                    <SearchIcon className="w-5 h-5 text-tatsuGray-light shrink-0" />
                     <input
                         type="number"
-                        placeholder="User ID"
+                        placeholder="284015928401928402"
                         id="search"
-                        className={`mr-2 rounded-md bg-tatsuGray text-white ${
-                            error.status ? "border-tatsuError" : ""
-                        }`}
+                        className="w-full bg-transparent text-white placeholder:text-tatsuGray-light/60 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         ref={inputField}
                     />
                     <button
                         type="submit"
                         onClick={(e) => handleClick(e)}
-                        className="btn border-tatsuGreen bg-tatsuGreen bg-opacity-50"
+                        className="shrink-0 rounded-full bg-tatsuGreen px-5 py-1.5 font-semibold text-white hover:opacity-80 transition-opacity outline-none"
                     >
                         search
                     </button>
                 </div>
                 {error.status ? (
-                    <p className="text-tatsuError pt-2">{error.message}</p>
+                    <p className="text-tatsuError pt-2 text-sm">
+                        {error.message}
+                    </p>
                 ) : (
                     ""
                 )}
